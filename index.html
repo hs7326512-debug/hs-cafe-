@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS Café &amp; Roastery — Minimalist Coffee, Plates &amp; Store</title>
+  <meta name="description"
+    content="HS Café &amp; Roastery: A calm, minimalist specialty café featuring curated pour-overs, artisan pastries, brew guides, table reservations, and an online roastery store." />
+  <meta name="theme-color" content="#586c56" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HS Café &amp; Roastery — Minimalist Coffee, Plates &amp; Store" />
+  <meta property="og:description"
+    content="Single-origin pour-overs, ceremonial Uji matcha, small-batch beans, live brew timer, and table reservations in Bengaluru." />
+  <meta property="og:image" content="assets/hero-cafe.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HS Café &amp; Roastery" />
+  <meta name="twitter:description" content="Quiet mornings, intentional coffee. Explore our café menu &amp; roastery store." />
+  <meta name="twitter:image" content="assets/hero-cafe.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23586c56'/%3E%3Cpath d='M8 14h11v4.5a5.5 5.5 0 0 1-11 0V14zm11 1.5h2a2.5 2.5 0 0 1 0 5h-2M7 24.5h13' fill='none' stroke='%23faf9f6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 10.5c0-1.3 1-1.7 1-3M15.5 10.5c0-1.3 1-1.7 1-3' fill='none' stroke='%23faf9f6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "HS Café & Roastery",
+      "description": "Minimalist specialty coffee bar, ceremonial Uji matcha, artisan bakery, and small-batch roastery.",
+      "servesCuisine": ["Specialty Coffee", "Artisan Pastries", "Matcha"],
+      "priceRange": "₹₹",
+      "telephone": "+91-84859-07789",
+      "email": "hello@hsroastery.in",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "14, 12th Main Road, Indiranagar",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "KA",
+        "postalCode": "560038",
+        "addressCountry": "IN"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:30",
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday"],
+          "opens": "08:00",
+          "closes": "22:00"
+        }
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Minimalist Luxury Intro Splash -->
+  <div class="intro-splash" id="intro-splash" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-crest">HS</span>
+      <span class="intro-sub">Café &amp; Roastery</span>
+    </div>
+  </div>
+
+  <!-- Dine-In Table QR Mode Banner (?table=4) -->
+  <div class="table-banner" id="table-banner" hidden>
+    <span id="table-banner-text">Ordering from Table #4 · Counter Service Active</span>
+    <a href="index.html" class="table-banner-exit">Exit Table Mode</a>
+  </div>
+
+  <!-- Ambient 3D Animated Background Stage -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-geo-ring bg-geo-ring-1"></div>
+    <div class="bg-geo-ring bg-geo-ring-2"></div>
+    <canvas id="bg-particles"></canvas>
+  </div>
+
+  <!-- Sticky Minimalist Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="HS Café & Roastery Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-opacity="0.28" stroke-width="0.9"
+              stroke-dasharray="1.8 2.4" />
+            <path class="steam-1" d="M11.5 10.5c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+              stroke-width="1.35" stroke-linecap="round" />
+            <path class="steam-2" d="M15.5 9.8c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+              stroke-width="1.35" stroke-linecap="round" />
+            <path class="steam-3" d="M19.5 10.5c0-1.3 1.1-1.8 1.1-3" stroke="currentColor" stroke-width="1.25"
+              stroke-linecap="round" />
+            <path d="M8.5 13.5h13v5.2a6.5 6.5 0 0 1-13 0v-5.2Z" stroke="currentColor" stroke-width="1.55"
+              stroke-linejoin="round" />
+            <path d="M21.5 14.8h2a2.6 2.6 0 0 1 0 5.2h-2" stroke="currentColor" stroke-width="1.55"
+              stroke-linecap="round" />
+            <path d="M7 25.5c3.5 1.1 12.5 1.1 16 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" />
+            <ellipse cx="15" cy="18.2" rx="1.6" ry="2.2" transform="rotate(-24 15 18.2)" fill="currentColor"
+              fill-opacity="0.22" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </span>
+        <span class="brand-lockup">
+          <span class="brand-name">HS</span>
+          <span class="brand-tag">Est. 2026</span>
+        </span>
+        <span class="brand-sub">Café &amp; Roastery</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#plans" data-i18n="navPlans">Plans</a>
+        <a href="#store" data-i18n="navStore">Store</a>
+        <a href="#events" data-i18n="navEvents">Events</a>
+        <a href="#gift-card" data-i18n="navGift">Gift Card</a>
+        <a href="#reserve" data-i18n="navReserve">Reserve</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle-btn"
+          aria-label="Switch language between English and Hinglish" title="English / Hinglish">
+          EN
+        </button>
+
+        <button type="button" class="sound-toggle" id="sound-toggle-btn"
+          aria-label="Play or pause peaceful café background music" aria-pressed="false"
+          title="Play / Pause Peaceful HS Café Music">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span class="sound-label" id="sound-label">Music</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode"
+          title="Switch Light / Espresso Dark theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="history-trigger" id="open-history-btn" aria-label="View my orders and reservations"
+          title="Orders & Reservations">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span class="history-label">History</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Open shopping cart"
+          aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#menu" class="mobile-nav-link">Menu</a>
+      <a href="#plans" class="mobile-nav-link">Café Plans</a>
+      <a href="#store" class="mobile-nav-link">Store</a>
+      <a href="#quiz" class="mobile-nav-link">Roast Quiz</a>
+      <a href="#gift-card" class="mobile-nav-link">Gift Card</a>
+      <a href="#events" class="mobile-nav-link">Workshops &amp; Events</a>
+      <a href="#brew-guide" class="mobile-nav-link">Brew Guide</a>
+      <a href="#gallery" class="mobile-nav-link">Gallery</a>
+      <a href="#reserve" class="mobile-nav-link">Reserve a Table</a>
+      <a href="admin.html" class="mobile-nav-link">Owner Admin</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="heroEyebrow">Specialty Coffee · Small-Batch Roastery</p>
+          <h1 data-i18n="heroTitle">Quiet mornings,<br /><em>intentional</em> coffee.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            A calm space for single-origin pour-overs, ceremonial Uji matcha, and warm laminated pastries. Dine in with
+            us or bring our seasonal roasts home.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary" data-i18n="heroBtnMenu">Explore Menu</a>
+            <a href="#store" class="btn btn-outline" data-i18n="heroBtnStore">Shop Roastery</a>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Daily Hours</dt>
+              <dd>07:30 — 21:00</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>14 Indiranagar Lane, Bengaluru</dd>
+            </div>
+            <div>
+              <dt>Current Roast</dt>
+              <dd>Chikmagalur &amp; Yirgacheffe</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-frame">
+            <img src="assets/hero-cafe.jpg"
+              alt="Minimalist HS Café interior with pale oak counter, travertine stone, and morning sunlight"
+              loading="eager" />
+          </figure>
+          <div class="hero-caption">
+            <span>No. 01</span>
+            <span>Slow Bar &amp; Tasting Room</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Café Menu Section -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">In-House Menu</p>
+            <h2>Crafted to order, served slowly.</h2>
+          </div>
+          <p class="section-desc">
+            Every cup is dialed in daily with filtered mineral water and locally sourced organic dairy or house oat
+            milk.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="pill active" data-menu-cat="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="pill" data-menu-cat="espresso" role="tab" aria-selected="false">Espresso &amp;
+            Pour-Over</button>
+          <button type="button" class="pill" data-menu-cat="cold" role="tab" aria-selected="false">Matcha &amp;
+            Cold</button>
+          <button type="button" class="pill" data-menu-cat="bakery" role="tab" aria-selected="false">Bakery &amp;
+            Plates</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Café Pass & Coffee Subscriptions Section -->
+    <section class="section section-tinted" id="plans">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Passes &amp; Subscriptions</p>
+            <h2>Rituals for regulars.</h2>
+          </div>
+          <p class="section-desc">
+            Whether you work from our sunlit oak tables or brew fresh at home every week, pick a plan that fits your
+            pace.
+          </p>
+        </div>
+
+        <div class="plans-grid" id="plans-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini E-Commerce Store Section -->
+    <section class="section" id="store">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Roastery Store</p>
+            <h2>Take HS home.</h2>
+          </div>
+          <p class="section-desc">
+            Small-batch whole beans with custom grind options, ready-to-pour cold brews, and handmade stoneware. Free
+            shipping above ₹1,500.
+          </p>
+        </div>
+
+        <div class="store-controls">
+          <div class="filter-bar" role="group" aria-label="Product Categories">
+            <button type="button" class="pill active" data-store-cat="all">All Products</button>
+            <button type="button" class="pill" data-store-cat="beans">Coffee Beans</button>
+            <button type="button" class="pill" data-store-cat="gear">Brew Gear</button>
+            <button type="button" class="pill" data-store-cat="pantry">Matcha &amp; Cold Brew</button>
+          </div>
+
+          <div class="store-tools">
+            <label class="search-field" aria-label="Search store products">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input type="search" id="store-search" placeholder="Search beans, dripper..." />
+            </label>
+
+            <label class="select-field">
+              <span class="sr-only">Sort products</span>
+              <select id="store-sort" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Your Roast Coffee Quiz Section -->
+    <section class="section section-tinted" id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Personal Pairing</p>
+            <h2>Find your HS roast.</h2>
+          </div>
+          <p class="section-desc">
+            Not sure which bag or drink fits your palate? Answer three quick cues for an instant roaster recommendation.
+          </p>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-questions" id="quiz-questions">
+            <div class="quiz-step">
+              <span class="variant-label">01 · How do you brew?</span>
+              <div class="variant-chips" data-quiz-group="brew">
+                <button type="button" class="variant-chip active" data-quiz-val="pourover">Pour-Over / V60</button>
+                <button type="button" class="variant-chip" data-quiz-val="espresso">Espresso / Moka Pot</button>
+                <button type="button" class="variant-chip" data-quiz-val="ready">No Gear (Ready Drink)</button>
+              </div>
+            </div>
+
+            <div class="quiz-step">
+              <span class="variant-label">02 · Flavor mood?</span>
+              <div class="variant-chips" data-quiz-group="flavor">
+                <button type="button" class="variant-chip active" data-quiz-val="floral">Floral &amp; Fruity</button>
+                <button type="button" class="variant-chip" data-quiz-val="cocoa">Rich &amp; Chocolatey</button>
+                <button type="button" class="variant-chip" data-quiz-val="matcha">Creamy &amp; Matcha</button>
+              </div>
+            </div>
+
+            <div class="quiz-step">
+              <span class="variant-label">03 · Preferred serving?</span>
+              <div class="variant-chips" data-quiz-group="temp">
+                <button type="button" class="variant-chip active" data-quiz-val="hot">Warm &amp; Aromatic</button>
+                <button type="button" class="variant-chip" data-quiz-val="iced">Crisp &amp; Iced</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" aria-live="polite">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HS Digital Gift Card Builder Section -->
+    <section class="section" id="gift-card">
+      <div class="container gift-grid">
+        <div class="gift-preview-wrap">
+          <div class="gift-card-visual tilt-3d" id="gift-card-visual">
+            <div class="gift-card-top">
+              <span class="gift-crest">HS</span>
+              <span class="gift-label">Digital Gift Card</span>
+            </div>
+            <div class="gift-card-amount" id="gift-preview-amount">₹1,000</div>
+            <p class="gift-card-note" id="gift-preview-note">“Quiet mornings &amp; good coffee on me.”</p>
+            <div class="gift-card-bottom">
+              <span>To: <strong id="gift-preview-to">Aarav</strong></span>
+              <span>Valid In-Café &amp; Online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gift-builder">
+          <p class="eyebrow">Gift a Ritual</p>
+          <h2>Share an HS morning.</h2>
+          <p class="section-desc">
+            Send an instant HS digital gift card redeemable for table visits, slow-bar tastings, and roastery bags.
+          </p>
+
+          <form id="gift-form" class="gift-form">
+            <div class="variant-group">
+              <span class="variant-label">Select Value</span>
+              <div class="variant-chips" id="gift-amounts">
+                <button type="button" class="variant-chip" data-gift-amt="500">₹500</button>
+                <button type="button" class="variant-chip active" data-gift-amt="1000">₹1,000</button>
+                <button type="button" class="variant-chip" data-gift-amt="2000">₹2,000</button>
+                <button type="button" class="variant-chip" data-gift-amt="3500">₹3,500</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gift-to">Recipient Name</label>
+                <input type="text" id="gift-to" placeholder="Aarav" maxlength="32" />
+              </div>
+              <div class="form-group">
+                <label for="gift-from">From</label>
+                <input type="text" id="gift-from" placeholder="Your Name" maxlength="32" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="gift-note">Personal Message</label>
+              <input type="text" id="gift-note" placeholder="Quiet mornings &amp; good coffee on me." maxlength="80" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Gift Card to Bag</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Brew Guide & Timer Section -->
+    <section class="section section-tinted" id="brew-guide">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Brew Guide &amp; Timer</p>
+            <h2>Dial in at home.</h2>
+          </div>
+          <p class="section-desc">
+            Follow our slow-bar ratios and use the live brew timer to nail extraction without guesswork.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Brew Methods">
+          <button type="button" class="pill active" data-brew-id="v60" role="tab" aria-selected="true">V60
+            Pour-Over</button>
+          <button type="button" class="pill" data-brew-id="french" role="tab" aria-selected="false">French
+            Press</button>
+          <button type="button" class="pill" data-brew-id="matcha" role="tab" aria-selected="false">Iced Uji
+            Matcha</button>
+        </div>
+
+        <div class="brew-grid">
+          <div class="brew-recipe-card" id="brew-recipe-card">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="brew-timer-card">
+            <p class="eyebrow">Live Brew Timer</p>
+            <div class="timer-3d-stage" id="timer-3d-stage">
+              <div class="timer-ring-outer" aria-hidden="true"></div>
+              <div class="timer-ring-inner" aria-hidden="true"></div>
+              <div class="timer-display" id="timer-display">02:30</div>
+            </div>
+            <p class="timer-cue" id="timer-cue">Ready — rinse paper filter with warm water.</p>
+            <div class="timer-progress-track">
+              <div class="timer-progress-fill" id="timer-progress-fill"></div>
+            </div>
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary" id="timer-start-btn">Start Timer</button>
+              <button type="button" class="btn btn-outline" id="timer-reset-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story & Guest Reviews Section -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-copy">
+            <p class="eyebrow">Our Philosophy</p>
+            <h2>Roasted in small batches, sourced directly.</h2>
+            <p>
+              Every harvest at HS begins with shade-grown estates in Chikmagalur and single-cultivar tea gardens in Uji.
+              We roast twice a week in 6kg batches so every bag reaches your grinder within 48 hours of resting.
+            </p>
+            <div class="story-stats">
+              <div>
+                <strong>48h</strong>
+                <span>Roast-to-ship window</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Single-estate lots</span>
+              </div>
+              <div>
+                <strong>0%</strong>
+                <span>Plastic lining in bags</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-column">
+            <div class="reviews-stack" id="reviews-stack">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <form class="review-form" id="review-form">
+              <h3>Share Your Visit</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="rev-name">Your Name</label>
+                  <input type="text" id="rev-name" placeholder="Rohan Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="rev-role">Tag (Optional)</label>
+                  <input type="text" id="rev-role" placeholder="Coffee Regular" />
+                </div>
+              </div>
+              <div class="form-group">
+                <span class="variant-label">Rating</span>
+                <div class="star-picker" id="star-picker" role="group" aria-label="Select star rating">
+                  <button type="button" class="star-btn active" data-star="1" aria-label="1 star">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">&#9733;</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="rev-quote">Your Review</label>
+                <textarea id="rev-quote" rows="2" placeholder="Favorite brew, pastry, or quiet corner..."
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn-outline">Post Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workshops & Events Calendar Section -->
+    <section class="section section-tinted" id="events">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Gatherings &amp; Craft</p>
+            <h2>Workshops &amp; Events.</h2>
+          </div>
+          <p class="section-desc">
+            Intimate weekend sessions at our slow bar — learn manual pouring, latte art, or unwind with vinyl records.
+          </p>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Atmosphere &amp; Craft</p>
+            <h2>Inside the space.</h2>
+          </div>
+          <p class="section-desc">
+            Light-filled oak tables, morning bakes, and calm corners designed for reading, conversation, or quiet focus.
+            Click any frame to enlarge.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button type="button" class="gallery-item gallery-item-wide" data-lightbox-index="0"
+            aria-label="View Morning light at the HS slow bar">
+            <img src="assets/hero-cafe.jpg" alt="Minimalist coffee bar interior with morning sun" loading="lazy" />
+            <span class="gallery-overlay">
+              <span>Morning light at the slow bar</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="1"
+            aria-label="View Iced ceremonial matcha and oat latte">
+            <img src="assets/gallery-drinks.jpg" alt="Iced matcha latte and iced oat latte in ribbed glasses"
+              loading="lazy" />
+            <span class="gallery-overlay">
+              <span>Iced Matcha &amp; Oat Latte</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="2"
+            aria-label="View Fresh morning bakery plates">
+            <img src="assets/gallery-bakery.jpg" alt="Artisan croissant and pistachio tart on ceramic plate"
+              loading="lazy" />
+            <span class="gallery-overlay">
+              <span>Morning Bakery &amp; Tarts</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="3"
+            aria-label="View Seasonal single-origin coffee bags">
+            <img src="assets/product-beans.jpg" alt="HS Roastery specialty coffee bean bag" loading="lazy" />
+            <span class="gallery-overlay">
+              <span>Seasonal Single-Origin Roasts</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery-item gallery-item-wide" data-lightbox-index="4"
+            aria-label="View Handmade speckled ceramics and pour-over ware">
+            <img src="assets/product-ceramic.jpg" alt="Handmade ceramic mug and pour-over dripper" loading="lazy" />
+            <span class="gallery-overlay">
+              <span>Studio Stoneware &amp; Pour-Over</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Booking / Reservation Section -->
+    <section class="section" id="reserve">
+      <div class="container reserve-grid">
+        <div class="reserve-info">
+          <p class="eyebrow">Table Reservations</p>
+          <h2>Save a quiet corner.</h2>
+          <p class="reserve-lead">
+            Walk-ins are always welcome at our espresso counter. For weekend brunch, group tastings, or window
+            worktables, reserve your spot ahead of time.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-block">
+              <h3>Live Seating Availability</h3>
+              <div class="seating-pulse-grid" id="seating-pulse-grid">
+                <button type="button" class="seat-chip" data-seat-pick="Window Counter">
+                  <span class="seat-dot seat-open"></span>
+                  <span>Window Counter</span>
+                  <strong>3 open</strong>
+                </button>
+                <button type="button" class="seat-chip" data-seat-pick="Quiet Corner">
+                  <span class="seat-dot seat-open"></span>
+                  <span>Quiet Corner</span>
+                  <strong>2 open</strong>
+                </button>
+                <button type="button" class="seat-chip" data-seat-pick="Garden Patio">
+                  <span class="seat-dot seat-open"></span>
+                  <span>Garden Patio</span>
+                  <strong>2 tables</strong>
+                </button>
+                <button type="button" class="seat-chip" data-seat-pick="Slow Bar">
+                  <span class="seat-dot seat-limited"></span>
+                  <span>Slow Bar</span>
+                  <strong>1 spot</strong>
+                </button>
+              </div>
+            </div>
+            <div class="info-block">
+              <h3>Opening Hours</h3>
+              <p>Monday – Friday: 07:30 – 21:00</p>
+              <p>Saturday – Sunday: 08:00 – 22:00</p>
+            </div>
+            <div class="info-block">
+              <h3>Visit Us &amp; Directions</h3>
+              <p>14, 12th Main Road, Indiranagar, Bengaluru 560038</p>
+              <div class="map-mini-card">
+                <svg viewBox="0 0 320 96" class="map-mini-svg" aria-hidden="true">
+                  <path d="M0 32h320M0 68h320M78 0v96M212 0v96M145 0l-25 96" stroke="currentColor" stroke-opacity="0.16"
+                    stroke-width="2" fill="none" />
+                  <circle cx="137" cy="48" r="14" fill="currentColor" fill-opacity="0.15" />
+                  <circle cx="137" cy="48" r="5" fill="currentColor" />
+                </svg>
+                <div class="map-mini-actions">
+                  <a href="https://maps.google.com/?q=12th+Main+Road+Indiranagar+Bengaluru" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-outline btn-ghost-sm">
+                    Open in Maps
+                  </a>
+                  <a href="https://wa.me/918485907789?text=Hi%20HS%20Cafe%2C%20I%27d%20like%20to%20book%20a%20table."
+                    target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-ghost-sm">
+                    WhatsApp Café
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="info-block">
+              <h3>Contact</h3>
+              <p>hello@hsroastery.in · +91 84859 07789</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reserve-card">
+          <form id="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-name">Full Name</label>
+                <input type="text" id="book-name" name="name" placeholder="Aarav Mehta" required />
+              </div>
+              <div class="form-group">
+                <label for="book-phone">Phone or Email</label>
+                <input type="text" id="book-phone" name="contact" placeholder="aarav@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-date">Date</label>
+                <input type="date" id="book-date" name="date" required />
+              </div>
+              <div class="form-group">
+                <label for="book-time">Time Slot</label>
+                <select id="book-time" name="time" required>
+                  <option value="">Select time</option>
+                  <option value="08:30 AM">08:30 AM — Morning Calm</option>
+                  <option value="10:30 AM">10:30 AM — Brunch</option>
+                  <option value="01:00 PM">01:00 PM — Midday</option>
+                  <option value="04:30 PM">04:30 PM — Afternoon Pour</option>
+                  <option value="07:00 PM">07:00 PM — Evening</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-guests">Guests</label>
+                <select id="book-guests" name="guests">
+                  <option value="1">1 Guest (Solo Counter)</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">5–6 Guests (Communal Table)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-seating">Seating Preference</label>
+                <select id="book-seating" name="seating">
+                  <option value="Window Counter">Window Counter</option>
+                  <option value="Quiet Corner">Quiet Corner</option>
+                  <option value="Garden Patio">Garden Patio</option>
+                  <option value="Slow Bar">Slow Bar (Watch Pour-Over)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="book-notes">Special Notes (Optional)</label>
+              <textarea id="book-notes" name="notes" rows="2"
+                placeholder="Allergies, celebration, or power outlet request..."></textarea>
+            </div>
+
+            <p class="form-error" id="booking-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Confirm Table Reservation</button>
+          </form>
+
+          <div class="booking-confirmation" id="booking-confirmation" hidden>
+            <div class="confirm-badge">Reserved</div>
+            <h3>We’ve saved your table.</h3>
+            <p id="booking-summary"></p>
+            <div class="qr-pass-box">
+              <div class="qr-svg-wrap" id="booking-qr" aria-hidden="true"></div>
+              <span class="qr-pass-code" id="booking-pass-code"></span>
+            </div>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-primary" id="print-booking-btn">Print / Save Pass</button>
+              <button type="button" class="btn btn-outline" id="new-booking-btn">Make Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="HS Café & Roastery">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-opacity="0.28" stroke-width="0.9"
+                stroke-dasharray="1.8 2.4" />
+              <path class="steam-1" d="M11.5 10.5c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+                stroke-width="1.35" stroke-linecap="round" />
+              <path class="steam-2" d="M15.5 9.8c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+                stroke-width="1.35" stroke-linecap="round" />
+              <path class="steam-3" d="M19.5 10.5c0-1.3 1.1-1.8 1.1-3" stroke="currentColor" stroke-width="1.25"
+                stroke-linecap="round" />
+              <path d="M8.5 13.5h13v5.2a6.5 6.5 0 0 1-13 0v-5.2Z" stroke="currentColor" stroke-width="1.55"
+                stroke-linejoin="round" />
+              <path d="M21.5 14.8h2a2.6 2.6 0 0 1 0 5.2h-2" stroke="currentColor" stroke-width="1.55"
+                stroke-linecap="round" />
+              <path d="M7 25.5c3.5 1.1 12.5 1.1 16 0" stroke="currentColor" stroke-width="1.55"
+                stroke-linecap="round" />
+              <ellipse cx="15" cy="18.2" rx="1.6" ry="2.2" transform="rotate(-24 15 18.2)" fill="currentColor"
+                fill-opacity="0.22" stroke="currentColor" stroke-width="1" />
+            </svg>
+          </span>
+          <span class="brand-lockup">
+            <span class="brand-name">HS</span>
+            <span class="brand-tag">Est. 2026</span>
+          </span>
+        </a>
+        <p>Minimalist specialty café &amp; small-batch roastery. Crafted with patience in Bengaluru.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#menu">Café Menu</a>
+        <a href="#plans">Passes &amp; Plans</a>
+        <a href="#store">Roastery Store</a>
+        <a href="#events">Workshops &amp; Events</a>
+        <a href="#reserve">Reservations</a>
+        <a href="?table=4">Dine-In QR (?table=4)</a>
+        <a href="admin.html">Owner Admin</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Roast Dispatch</h4>
+        <p>Monthly notes on new micro-lots and seasonal pastry drops.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+        <p class="newsletter-msg" id="newsletter-msg" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> HS Café &amp; Roastery. All rights reserved.</p>
+      <p>Use code <strong>HS10</strong> in cart for 10% off your first store order.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Your Bag</h2>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-bar" id="shipping-bar">
+      <p id="shipping-text">Add ₹1,500 more for complimentary shipping.</p>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shipping-fill"></div>
+      </div>
+      <div class="loyalty-cart-bar" id="loyalty-cart-bar">
+        <span id="loyalty-cart-text">HS Stamps: 0 / 5</span>
+        <button type="button" class="loyalty-redeem-link" id="loyalty-redeem-btn" hidden>
+          Redeem Free Coffee (-₹250)
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cart-body">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+    <div class="cart-footer" id="cart-footer" hidden>
+      <form class="promo-form" id="promo-form">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input type="text" id="promo-input" placeholder="Promo code (try HS10)" />
+        <button type="submit" class="btn btn-outline">Apply</button>
+      </form>
+      <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="total-row" id="discount-row" hidden>
+          <span>Discount (HS10)</span>
+          <span id="cart-discount">-₹0</span>
+        </div>
+        <div class="total-row" id="loyalty-discount-row" hidden>
+          <span>Loyalty Reward (5 Stamps)</span>
+          <span id="cart-loyalty-discount">-₹250</span>
+        </div>
+        <div class="total-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">₹90</span>
+        </div>
+        <div class="total-row total-final">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View & Variant Modal -->
+  <div class="modal-overlay" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-btn modal-close" id="close-qv-btn" aria-label="Close product options">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img src="" alt="" id="qv-img" />
+        </div>
+        <div class="qv-body">
+          <p class="eyebrow" id="qv-category"></p>
+          <h2 id="qv-title"></h2>
+          <p class="qv-desc" id="qv-desc"></p>
+
+          <div class="qv-options" id="qv-options">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="qv-footer">
+            <span class="qv-price" id="qv-price"></span>
+            <button type="button" class="btn btn-primary" id="qv-add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Item Customize & Pickup Order Modal -->
+  <div class="modal-overlay" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-close" id="close-menu-modal-btn" aria-label="Close customize modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="eyebrow">Order for Pickup / Table</p>
+      <h2 id="menu-modal-title"></h2>
+      <p class="qv-desc" id="menu-modal-desc"></p>
+      <div id="menu-modal-options"></div>
+      <div class="qv-footer">
+        <span class="qv-price" id="menu-modal-price"></span>
+        <button type="button" class="btn btn-primary" id="menu-modal-add-btn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders, Bookings & Loyalty History Modal -->
+  <div class="modal-overlay" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-btn modal-close" id="close-history-btn" aria-label="Close history modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="eyebrow">Saved Activity</p>
+      <h2 id="history-title">Orders, Bookings &amp; Rewards</h2>
+
+      <div class="filter-bar history-tabs" role="tablist">
+        <button type="button" class="pill active" data-history-tab="orders" role="tab"
+          aria-selected="true">Orders</button>
+        <button type="button" class="pill" data-history-tab="bookings" role="tab" aria-selected="false">Table
+          Bookings</button>
+        <button type="button" class="pill" data-history-tab="loyalty" role="tab" aria-selected="false">Loyalty
+          Card</button>
+      </div>
+
+      <div class="history-list" id="history-list">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div class="history-footer">
+        <button type="button" class="btn btn-outline" id="clear-history-btn">Clear Saved History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & Itemized Bill Modal -->
+  <div class="modal-overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title"
+    hidden>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-btn modal-close" id="close-checkout-btn" aria-label="Close checkout dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="eyebrow">Order Confirmation</p>
+      <h2 id="checkout-title">Complete your order</h2>
+      <form id="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkout-name">Recipient Name</label>
+            <input type="text" id="checkout-name" placeholder="Ananya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="checkout-phone">Mobile Number (for order updates)</label>
+            <input type="tel" id="checkout-phone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="checkout-address">Delivery Address / Table Number</label>
+          <textarea id="checkout-address" rows="2" placeholder="Flat 4B, Olive Residency, Bengaluru (or Dine-In Table #4)"
+            required></textarea>
+        </div>
+        <div class="variant-group">
+          <span class="variant-label">Payment Method</span>
+          <div class="variant-chips" id="payment-methods">
+            <button type="button" class="variant-chip active" data-pay-method="UPI / QR">UPI / QR</button>
+            <button type="button" class="variant-chip" data-pay-method="Card">Card</button>
+            <button type="button" class="variant-chip" data-pay-method="Pay at Café">Pay at Café</button>
+          </div>
+        </div>
+        <p class="checkout-summary-line" id="checkout-summary-line"></p>
+        <button type="submit" class="btn btn-primary btn-full">Place Order &amp; Generate Bill</button>
+      </form>
+      <div class="checkout-done" id="checkout-done" hidden>
+        <div class="confirm-badge">Order Confirmed</div>
+        <h3>Thank you for roasting with us.</h3>
+        <p id="checkout-done-msg"></p>
+        <div class="order-tracker" id="order-tracker">
+          <div class="tracker-step is-active" data-step="0"><span>01</span>Confirmed</div>
+          <div class="tracker-step" data-step="1"><span>02</span>Roasting / Brewing</div>
+          <div class="tracker-step" data-step="2"><span>03</span>Packed</div>
+          <div class="tracker-step" data-step="3"><span>04</span>Ready</div>
+        </div>
+
+        <div class="invoice-layout">
+          <div class="invoice-box" id="invoice-box">
+            <!-- Populated dynamically with itemized GST bill by app.js -->
+          </div>
+          <div class="qr-pass-box">
+            <div class="qr-svg-wrap" id="order-qr" aria-hidden="true"></div>
+            <span class="qr-pass-code" id="order-pass-code"></span>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="share-pdf-btn">PDF Send</button>
+          <button type="button" class="btn btn-outline" id="download-pdf-btn">Download PDF Bill</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="view-pdf-link">Open PDF</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="wa-order-link">
+            WhatsApp Café (+91 84859 07789)
+          </a>
+          <button type="button" class="btn btn-outline" id="print-order-btn">Print</button>
+          <button type="button" class="btn btn-outline" id="finish-checkout-btn">Back to Store</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+    <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Close viewer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev"
+      aria-label="Previous image">&#8592;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&#8594;</button>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="Back to top" hidden>
+    &#8593;
+  </button>
+
+  <!-- Ask HS Barista Floating Chat Widget -->
+  <button
+    type="button"
+    class="barista-fab"
+    id="barista-fab"
+    aria-label="Ask HS Barista assistant"
+    aria-expanded="false"
+    aria-controls="barista-drawer"
+  >
+    <span class="barista-dot" aria-hidden="true"></span>
+    <span>Ask HS Barista</span>
+  </button>
+
+  <section class="barista-drawer" id="barista-drawer" aria-label="HS Barista Assistant" hidden>
+    <div class="barista-header">
+      <div>
+        <strong>HS Barista</strong>
+        <span>Roastery &amp; Menu Guide</span>
+      </div>
+      <button type="button" class="icon-btn" id="barista-close-btn" aria-label="Close Barista chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="barista-messages" id="barista-messages" aria-live="polite">
+      <div class="chat-msg chat-bot">
+        Welcome to HS Café! Ask me about cold brews, vegan milk options, V60 ratios, promo codes, or table hours.
+      </div>
+    </div>
+
+    <div class="barista-prompts" id="barista-prompts">
+      <button type="button" data-barista-q="Best cold coffee?">Best cold coffee?</button>
+      <button type="button" data-barista-q="Vegan or oat milk options?">Vegan options?</button>
+      <button type="button" data-barista-q="V60 brew ratio?">V60 ratio?</button>
+      <button type="button" data-barista-q="Any promo code?">Promo code?</button>
+    </div>
+
+    <form class="barista-input-row" id="barista-form">
+      <label for="barista-input" class="sr-only">Ask HS Barista a question</label>
+      <input type="text" id="barista-input" placeholder="Ask about beans, hours, menu..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-ghost-sm">Send</button>
+    </form>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=5"></script>
+</body>
+
+</html>

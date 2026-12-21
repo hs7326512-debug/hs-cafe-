@@ -1,0 +1,16 @@
+{
+  "name": "HS Café & Roastery",
+  "short_name": "HS Café",
+  "description": "Specialty coffee, seasonal pastries, brew guides, and roastery store.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#586c56",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23586c56'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='bold' fill='%23faf9f6'%3EHS%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

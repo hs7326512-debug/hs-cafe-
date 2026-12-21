@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS Café &amp; Roastery — Owner Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Back to HS Café & Roastery">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-opacity="0.28" stroke-width="0.9"
+              stroke-dasharray="1.8 2.4" />
+            <path class="steam-1" d="M11.5 10.5c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+              stroke-width="1.35" stroke-linecap="round" />
+            <path class="steam-2" d="M15.5 9.8c0-1.6 1.5-2.1 1.5-3.6 0-.7-.4-1.2-.8-1.6" stroke="currentColor"
+              stroke-width="1.35" stroke-linecap="round" />
+            <path d="M8.5 13.5h13v5.2a6.5 6.5 0 0 1-13 0v-5.2Z" stroke="currentColor" stroke-width="1.55"
+              stroke-linejoin="round" />
+            <path d="M21.5 14.8h2a2.6 2.6 0 0 1 0 5.2h-2" stroke="currentColor" stroke-width="1.55"
+              stroke-linecap="round" />
+            <path d="M7 25.5c3.5 1.1 12.5 1.1 16 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-lockup">
+          <span class="brand-name">HS</span>
+          <span class="brand-tag">Owner Admin</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="admin-theme-btn" aria-label="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="index.html" class="btn btn-outline btn-ghost-sm">View Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Operations &amp; Catalog</p>
+          <h1>HS Café Command Center</h1>
+        </div>
+        <p class="section-desc">
+          Manage incoming orders, inspect table reservations, and add live items to the Café Menu or Roastery Store.
+          Changes sync automatically with the storefront via browser storage.
+        </p>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi">
+          <span>Total Revenue</span>
+          <strong id="kpi-revenue">₹0</strong>
+        </div>
+        <div class="admin-kpi">
+          <span>Total Orders</span>
+          <strong id="kpi-orders">0</strong>
+        </div>
+        <div class="admin-kpi">
+          <span>Table Bookings</span>
+          <strong id="kpi-bookings">0</strong>
+        </div>
+        <div class="admin-kpi">
+          <span>Custom Items Added</span>
+          <strong id="kpi-custom">0</strong>
+        </div>
+      </div>
+
+      <!-- Orders & Bookings Panels -->
+      <div class="admin-grid">
+        <section class="admin-panel">
+          <div class="invoice-head" style="border:none; margin-bottom:0.5rem; padding:0;">
+            <h2 style="margin:0;"><span class="admin-live-dot" aria-hidden="true"></span>Incoming Orders</h2>
+            <div class="product-actions">
+              <button type="button" class="btn btn-outline btn-ghost-sm" id="add-demo-order-btn">+ Demo Order</button>
+              <button type="button" class="btn btn-outline btn-ghost-sm" id="test-bell-btn">Test Bell</button>
+            </div>
+          </div>
+          <div class="admin-list" id="admin-orders-list"></div>
+        </section>
+
+        <section class="admin-panel">
+          <h2>Table Bookings &amp; RSVPs</h2>
+          <div class="admin-list" id="admin-bookings-list"></div>
+        </section>
+      </div>
+
+      <!-- Add Menu Item & Store Product Panels -->
+      <div class="admin-grid">
+        <section class="admin-panel">
+          <h2>Add Café Menu Item</h2>
+          <form id="admin-menu-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="am-name">Item Name</label>
+                <input type="text" id="am-name" placeholder="Iced Rose Espresso" required />
+              </div>
+              <div class="form-group">
+                <label for="am-price">Price (₹)</label>
+                <input type="number" id="am-price" min="50" placeholder="310" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="am-cat">Category</label>
+                <select id="am-cat">
+                  <option value="espresso">Espresso &amp; Pour-Over</option>
+                  <option value="cold">Matcha &amp; Cold</option>
+                  <option value="bakery">Bakery &amp; Plates</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="am-tag">Badge Tag</label>
+                <input type="text" id="am-tag" placeholder="Chef Special" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="am-desc">Description</label>
+              <input type="text" id="am-desc" placeholder="Double espresso over chilled rose-oat milk." required />
+            </div>
+            <button type="submit" class="btn btn-primary">Publish to Menu</button>
+          </form>
+          <div class="admin-list" id="admin-custom-menu" style="margin-top: 1.25rem;"></div>
+        </section>
+
+        <section class="admin-panel">
+          <h2>Add Roastery Store Product</h2>
+          <form id="admin-product-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ap-title">Product Title</label>
+                <input type="text" id="ap-title" placeholder="Kerehaklu Estate — Medium" required />
+              </div>
+              <div class="form-group">
+                <label for="ap-price">Price (₹)</label>
+                <input type="number" id="ap-price" min="100" placeholder="720" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ap-cat">Category</label>
+                <select id="ap-cat">
+                  <option value="beans">Coffee Beans</option>
+                  <option value="gear">Brew Gear</option>
+                  <option value="pantry">Matcha &amp; Cold Brew</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ap-img">Product Image</label>
+                <select id="ap-img">
+                  <option value="assets/product-beans.jpg">HS Roastery Bag</option>
+                  <option value="assets/product-espresso.jpg">HS Espresso Bag</option>
+                  <option value="assets/product-ceramic.jpg">Stoneware Ceramic</option>
+                  <option value="assets/product-brew.jpg">Cold Brew Bottle</option>
+                  <option value="assets/gallery-bakery.jpg">Bakery Gift Box</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ap-meta">Short Tasting Notes / Specs</label>
+              <input type="text" id="ap-meta" placeholder="250g Whole Bean · Caramel, Hazelnut" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Publish to Store</button>
+          </form>
+          <div class="admin-list" id="admin-custom-products" style="margin-top: 1.25rem;"></div>
+        </section>
+      </div>
+
+      <!-- Storefront Analytics & Printable Table QR Standees -->
+      <div class="admin-grid" id="admin-qr-row">
+        <section class="admin-panel">
+          <h2>Storefront Visitor Analytics</h2>
+          <div class="analytics-grid" id="admin-analytics"></div>
+          <button type="button" class="btn btn-outline btn-ghost-sm" id="reset-analytics-btn" style="margin-top: 1rem;">
+            Reset Counters
+          </button>
+        </section>
+
+        <section class="admin-panel" id="admin-qr-section">
+          <h2>Printable Table QR Standees</h2>
+          <p class="qv-desc">
+            Print QR tent cards for your café tables. Scanning opens <code>index.html?table=N</code> directly for
+            dine-in ordering.
+          </p>
+          <div class="confirm-actions" style="justify-content: flex-start; margin-bottom: 1rem;">
+            <button type="button" class="btn btn-outline btn-ghost-sm" id="gen-qr-btn">Tables 1–4</button>
+            <button type="button" class="btn btn-primary btn-ghost-sm" id="print-qr-standees-btn">Print
+              Standees</button>
+          </div>
+          <div class="qr-standee-grid" id="qr-standee-grid"></div>
+        </section>
+      </div>
+      <!-- Owner Alert Settings (WhatsApp + Webhook) -->
+      <div class="admin-grid">
+        <section class="admin-panel">
+          <h2>Owner Order Alerts</h2>
+          <p class="qv-desc">
+            Keep this Admin tab open on the counter PC for instant Kitchen Bell chimes, or configure WhatsApp &amp;
+            Formspree/Webhook alerts for orders from customer phones.
+          </p>
+          <form id="alert-settings-form">
+            <div class="form-group">
+              <label for="owner-wa-input">Café WhatsApp Number (with country code)</label>
+              <input type="text" id="owner-wa-input" placeholder="918485907789" />
+            </div>
+            <div class="form-group">
+              <label for="owner-webhook-input">Auto-Alert Webhook / Formspree URL (Optional)</label>
+              <input type="url" id="owner-webhook-input" placeholder="https://formspree.io/f/your-id" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Alert Settings</button>
+          </form>
+        </section>
+
+        <section class="admin-panel">
+          <h2>How Café Staff Receives Orders</h2>
+          <div class="analytics-grid">
+            <div class="admin-row">
+              <div>
+                <h4>1. Counter Tab Live Bell</h4>
+                <p>Keep <code>admin.html</code> open — rings &amp; shows new bills automatically.</p>
+              </div>
+            </div>
+            <div class="admin-row">
+              <div>
+                <h4>2. Customer WhatsApp Relay</h4>
+                <p>After checkout, customer clicks "Send Bill to Café WhatsApp" with full itemized bill.</p>
+              </div>
+            </div>
+            <div class="admin-row">
+              <div>
+                <h4>3. Automatic Email / Webhook</h4>
+                <p>Paste a free Formspree or Zapier/n8n webhook URL on the left for silent alerts.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Bill View Modal -->
+  <div class="modal-overlay" id="admin-bill-modal" role="dialog" aria-modal="true" aria-labelledby="admin-bill-title"
+    hidden>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-btn modal-close" id="close-admin-bill-btn" aria-label="Close bill viewer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="eyebrow">Order Bill</p>
+      <h2 id="admin-bill-title">Customer Tax Invoice</h2>
+      <div class="invoice-box" id="admin-invoice-box" style="max-height: 380px; margin: 1rem 0 1.25rem;"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary" id="admin-share-pdf-btn">PDF Send</button>
+        <button type="button" class="btn btn-outline" id="admin-pdf-bill-btn">Download PDF Bill</button>
+        <button type="button" class="btn btn-outline" id="admin-print-bill-btn">Print Bill</button>
+        <button type="button" class="btn btn-outline" id="admin-close-bill-btn2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js?v=5"></script>
+</body>
+
+</html>
