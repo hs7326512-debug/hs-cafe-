@@ -400,6 +400,7 @@ const STORAGE_KEYS = {
   analytics: "hs_analytics_v1",
   whatsapp: "hs_cafe_whatsapp_v1",
   webhook: "hs_notify_webhook_v1",
+  upi: "hs_cafe_upi_v1",
 };
 
 const state = {
@@ -1589,7 +1590,7 @@ function renderInvoiceHTML(order) {
     <div class="invoice-meta">
       <p><strong>Customer:</strong> ${order.name}${order.phone ? ` (${order.phone})` : ""}</p>
       <p><strong>Address / Table:</strong> ${order.address || "In-Café Pickup"}</p>
-      <p><strong>Payment:</strong> ${order.payment || "UPI / QR"}</p>
+      <p><strong>Payment:</strong> ${order.payment || "UPI / QR"}${order.utr ? ` (UTR: ${order.utr})` : ""}</p>
     </div>
     <table class="invoice-table">
       <thead>
@@ -1620,7 +1621,7 @@ function buildWhatsAppOrderURL(order) {
     `Bill No: ${order.id} (${order.date} ${order.time || ""})`,
     `Customer: ${order.name}${order.phone ? ` (${order.phone})` : ""}`,
     `Location/Table: ${order.address}`,
-    `Payment: ${order.payment}`,
+    `Payment: ${order.payment}${order.utr ? ` (UTR: ${order.utr})` : ""}`,
     `---`,
     ...(order.items || []).map(
       (i) => `• ${i.qty}x ${i.title}${i.variant ? ` (${i.variant})` : ""} = ${formatINR(i.lineTotal)}`
@@ -1674,7 +1675,7 @@ function buildInvoicePDFBlob(order) {
   y -= 15;
   pushText(`Address / Table: ${String(order.address || "In-Cafe Pickup").slice(0, 72)}`, 42, 10);
   y -= 15;
-  pushText(`Payment Mode: ${order.payment || "UPI / QR"}   |   Status: ${order.status || "Confirmed"}`, 42, 10);
+  pushText(`Payment Mode: ${order.payment || "UPI / QR"}${order.utr ? ` (UTR: ${order.utr})` : ""}   |   Status: ${order.status || "Confirmed"}`, 42, 10);
   y -= 12;
   drawLine(y);
   y -= 18;
@@ -2115,15 +2116,42 @@ function initEvents() {
   const checkoutForm = document.getElementById("checkout-form");
   const checkoutDone = document.getElementById("checkout-done");
 
+  function renderCheckoutUPIBox() {
+    const upiBox = document.getElementById("checkout-upi-box");
+    if (!upiBox) return;
+    if (state.paymentMethod !== "UPI / QR") {
+      upiBox.hidden = true;
+      return;
+    }
+    upiBox.hidden = false;
+    const { total } = calculateCartTotals();
+    const upiId = String(loadJSON(STORAGE_KEYS.upi, "8485907789@upi")).trim() || "8485907789@upi";
+    const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("HS Cafe & Roastery")}&am=${total}&cu=INR`;
+
+    document.getElementById("checkout-upi-id").textContent = upiId;
+    document.getElementById("checkout-upi-qr").innerHTML = renderQRSVG(upiUri);
+    document.getElementById("upi-deep-link").href = upiUri;
+  }
+
   document.getElementById("checkout-btn").addEventListener("click", () => {
     const { total } = calculateCartTotals();
     const count = state.cart.reduce((s, i) => s + i.qty, 0);
     document.getElementById("checkout-summary-line").textContent =
       `${count} item${count > 1 ? "s" : ""} · Total payable: ${formatINR(total)}`;
+    renderCheckoutUPIBox();
     checkoutForm.hidden = false;
     checkoutDone.hidden = true;
     closeCartDrawer();
     checkoutModal.hidden = false;
+  });
+
+  document.getElementById("copy-upi-btn").addEventListener("click", () => {
+    const upiId = document.getElementById("checkout-upi-id").textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(upiId).then(() => showToast(`Copied UPI ID: ${upiId}`)).catch(() => {});
+    } else {
+      showToast(`UPI ID: ${upiId}`);
+    }
   });
 
   document.getElementById("close-checkout-btn").addEventListener("click", () => {
@@ -2135,6 +2163,7 @@ function initEvents() {
     const name = document.getElementById("checkout-name").value.trim();
     const phone = document.getElementById("checkout-phone").value.trim();
     const address = document.getElementById("checkout-address").value.trim();
+    const utr = document.getElementById("checkout-utr").value.trim();
     if (!name || !address) return;
 
     const { subtotal, discount, loyaltyDiscount, discountedSubtotal, shipping, total } =
@@ -2155,6 +2184,7 @@ function initEvents() {
       phone,
       address,
       payment: state.paymentMethod,
+      utr,
       status: "Confirmed",
       summary: `${count} item${count > 1 ? "s" : ""}`,
       items,
@@ -2214,6 +2244,7 @@ function initEvents() {
       .forEach((b) => b.classList.remove("active"));
     chip.classList.add("active");
     state.paymentMethod = chip.dataset.payMethod;
+    renderCheckoutUPIBox();
   });
 
   document.getElementById("download-pdf-btn").addEventListener("click", () => {

@@ -25,7 +25,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -1044,6 +1044,21 @@
             <button type="button" class="variant-chip" data-pay-method="Pay at Café">Pay at Café</button>
           </div>
         </div>
+        <div class="upi-pay-box" id="checkout-upi-box">
+          <div class="upi-qr-wrap" id="checkout-upi-qr" aria-hidden="true"></div>
+          <div class="upi-pay-info">
+            <strong id="checkout-upi-title">Scan &amp; Pay via GPay / PhonePe / Paytm</strong>
+            <p class="upi-id-row">
+              UPI ID: <code id="checkout-upi-id">8485907789@upi</code>
+              <button type="button" class="loyalty-redeem-link" id="copy-upi-btn">Copy</button>
+            </p>
+            <a href="#" class="btn btn-outline btn-ghost-sm" id="upi-deep-link">Open UPI App</a>
+            <div class="form-group" style="margin: 0.65rem 0 0;">
+              <label for="checkout-utr">UPI Ref / UTR Number (Optional)</label>
+              <input type="text" id="checkout-utr" placeholder="e.g. 435612349876" maxlength="24" />
+            </div>
+          </div>
+        </div>
         <p class="checkout-summary-line" id="checkout-summary-line"></p>
         <button type="submit" class="btn btn-primary btn-full">Place Order &amp; Generate Bill</button>
       </form>
@@ -1175,7 +1190,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 
 </html>

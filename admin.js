@@ -11,6 +11,9 @@ const ADMIN_KEYS = {
   analytics: "hs_analytics_v1",
   whatsapp: "hs_cafe_whatsapp_v1",
   webhook: "hs_notify_webhook_v1",
+  upi: "hs_cafe_upi_v1",
+  pin: "hs_admin_pin_v1",
+  unlocked: "hs_admin_unlocked_v1",
 };
 
 let lastKnownOrderId = null;
@@ -187,7 +190,7 @@ function buildAdminInvoiceHTML(order) {
     <div class="invoice-meta">
       <p><strong>Customer:</strong> ${order.name}${order.phone ? ` (${order.phone})` : ""}</p>
       <p><strong>Address / Table:</strong> ${order.address || "In-Café Pickup"}</p>
-      <p><strong>Payment:</strong> ${order.payment || "UPI / QR"} · <strong>Status:</strong> ${order.status || "Confirmed"}</p>
+      <p><strong>Payment:</strong> ${order.payment || "UPI / QR"}${order.utr ? ` (UTR: ${order.utr})` : ""} · <strong>Status:</strong> ${order.status || "Confirmed"}</p>
     </div>
     <table class="invoice-table">
       <thead>
@@ -421,7 +424,7 @@ function buildAdminInvoicePDFBlob(order) {
   y -= 15;
   pushText(`Address / Table: ${String(order.address || "In-Cafe Pickup").slice(0, 72)}`, 42, 10);
   y -= 15;
-  pushText(`Payment: ${order.payment || "UPI / QR"}   |   Status: ${order.status || "Confirmed"}`, 42, 10);
+  pushText(`Payment: ${order.payment || "UPI / QR"}${order.utr ? ` (UTR: ${order.utr})` : ""}   |   Status: ${order.status || "Confirmed"}`, 42, 10);
   y -= 12;
   drawLine(y);
   y -= 18;
@@ -549,14 +552,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = readStore(ADMIN_KEYS.theme, "light");
   document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
 
+  // Owner PIN Lock Gate
+  const lockScreen = document.getElementById("admin-lock-screen");
+  const pinForm = document.getElementById("admin-pin-form");
+  const pinInput = document.getElementById("admin-pin-input");
+  const pinError = document.getElementById("admin-pin-error");
+
+  function syncLockState() {
+    const isUnlocked = sessionStorage.getItem(ADMIN_KEYS.unlocked) === "1";
+    lockScreen.hidden = isUnlocked;
+    if (!isUnlocked) {
+      pinInput.value = "";
+      pinInput.focus();
+    }
+  }
+  syncLockState();
+
+  pinForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const expectedPin = String(readStore(ADMIN_KEYS.pin, "2026"));
+    if (pinInput.value.trim() === expectedPin) {
+      sessionStorage.setItem(ADMIN_KEYS.unlocked, "1");
+      pinError.hidden = true;
+      syncLockState();
+    } else {
+      pinError.textContent = "Incorrect PIN. Please try again.";
+      pinError.hidden = false;
+      pinInput.select();
+    }
+  });
+
+  document.getElementById("admin-lock-btn").addEventListener("click", () => {
+    sessionStorage.removeItem(ADMIN_KEYS.unlocked);
+    syncLockState();
+    showAdminToast("Admin locked");
+  });
+
   document.getElementById("admin-theme-btn").addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     writeStore(ADMIN_KEYS.theme, next);
   });
 
-  // Load saved Alert Settings
+  // Load saved Alert & Payment Settings
   document.getElementById("owner-wa-input").value = readStore(ADMIN_KEYS.whatsapp, "918485907789");
+  document.getElementById("owner-upi-input").value = readStore(ADMIN_KEYS.upi, "8485907789@upi");
   document.getElementById("owner-webhook-input").value = readStore(ADMIN_KEYS.webhook, "");
 
   renderAdmin();
@@ -613,14 +653,23 @@ document.addEventListener("DOMContentLoaded", () => {
     showAdminToast(`Created demo order ${id} — click Bill or Send!`);
   });
 
-  // Alert Settings Form
+  // Alert, UPI & PIN Settings Form
   document.getElementById("alert-settings-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const wa = document.getElementById("owner-wa-input").value.trim() || "918485907789";
+    const upi = document.getElementById("owner-upi-input").value.trim() || "8485907789@upi";
+    const newPin = document.getElementById("owner-pin-input").value.trim();
     const wh = document.getElementById("owner-webhook-input").value.trim();
     writeStore(ADMIN_KEYS.whatsapp, wa);
+    writeStore(ADMIN_KEYS.upi, upi);
     writeStore(ADMIN_KEYS.webhook, wh);
-    showAdminToast("Owner alert settings saved");
+    if (newPin.length >= 4) {
+      writeStore(ADMIN_KEYS.pin, newPin);
+      document.getElementById("owner-pin-input").value = "";
+      showAdminToast("Settings & new Admin PIN saved");
+    } else {
+      showAdminToast("Owner payment & alert settings saved");
+    }
   });
 
   // View Bill & Update Status

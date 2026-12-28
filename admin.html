@@ -10,10 +10,28 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 
 <body>
+  <!-- Owner PIN Lock Overlay -->
+  <div class="admin-lock-overlay" id="admin-lock-screen" role="dialog" aria-modal="true" aria-labelledby="admin-lock-title">
+    <div class="admin-lock-card">
+      <p class="eyebrow">HS Café · Protected</p>
+      <h2 id="admin-lock-title">Owner Access PIN</h2>
+      <p class="qv-desc">Enter your owner PIN to open orders, billing, and catalog controls.</p>
+      <form id="admin-pin-form">
+        <div class="form-group">
+          <label for="admin-pin-input">PIN Code</label>
+          <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="Enter 4-digit PIN" autocomplete="off" required />
+        </div>
+        <p class="form-error" id="admin-pin-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Unlock Admin</button>
+      </form>
+      <a href="index.html" class="btn btn-outline btn-full" style="margin-top: 0.6rem;">Back to Storefront</a>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Back to HS Café & Roastery">
@@ -51,6 +69,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
+        <button type="button" class="btn btn-outline btn-ghost-sm" id="admin-lock-btn">Lock</button>
         <a href="index.html" class="btn btn-outline btn-ghost-sm">View Storefront</a>
       </div>
     </div>
@@ -227,10 +246,18 @@
               <input type="text" id="owner-wa-input" placeholder="918485907789" />
             </div>
             <div class="form-group">
+              <label for="owner-upi-input">Café UPI ID (for Checkout QR)</label>
+              <input type="text" id="owner-upi-input" placeholder="8485907789@upi" />
+            </div>
+            <div class="form-group">
+              <label for="owner-pin-input">Change Owner PIN (leave blank to keep current)</label>
+              <input type="password" id="owner-pin-input" inputmode="numeric" placeholder="New 4-8 digit PIN" autocomplete="new-password" />
+            </div>
+            <div class="form-group">
               <label for="owner-webhook-input">Auto-Alert Webhook / Formspree URL (Optional)</label>
               <input type="url" id="owner-webhook-input" placeholder="https://formspree.io/f/your-id" />
             </div>
-            <button type="submit" class="btn btn-primary">Save Alert Settings</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
           </form>
         </section>
 
@@ -288,7 +315,7 @@
   </div>
 
   <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
-  <script src="admin.js?v=5"></script>
+  <script src="admin.js?v=7"></script>
 </body>
 
 </html>

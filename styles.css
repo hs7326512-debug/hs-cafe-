@@ -2758,8 +2758,69 @@ h2 {
   box-shadow: 0 0 0 3px rgba(75, 143, 87, 0.22);
 }
 
+/* Checkout Dynamic UPI QR & Admin PIN Lock */
+.upi-pay-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.95rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.upi-qr-wrap {
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.upi-pay-info strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 0.25rem;
+}
+
+.upi-id-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.admin-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--bg);
+}
+
+.admin-lock-card {
+  width: min(400px, 100%);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+}
+
+.admin-lock-card h2 {
+  margin-bottom: 0.45rem;
+}
+
 @media (max-width: 720px) {
-  .invoice-layout {
+  .invoice-layout,
+  .upi-pay-box {
     grid-template-columns: 1fr;
   }
 }
