@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 
 <body>
@@ -274,7 +274,12 @@
       <h2 id="admin-bill-title">Customer Tax Invoice</h2>
       <div class="invoice-box" id="admin-invoice-box" style="max-height: 380px; margin: 1rem 0 1.25rem;"></div>
       <div class="confirm-actions">
-        <button type="button" class="btn btn-primary" id="admin-share-pdf-btn">PDF Send</button>
+        <button type="button" class="btn btn-primary" id="admin-share-pdf-btn">
+          <svg class="wa-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2a10 10 0 0 0-8.62 15.08L2 22l5.08-1.33A10 10 0 1 0 12.04 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.01.79.8-2.93-.2-.31A8.2 8.2 0 1 1 12.04 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.45 7.45 0 0 1-1.37-1.71c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.53.12.16 1.72 2.63 4.18 3.69.58.25 1.04.4 1.39.51.58.18 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.07-.11-.23-.17-.48-.29Z" />
+          </svg>
+          PDF Send
+        </button>
         <button type="button" class="btn btn-outline" id="admin-pdf-bill-btn">Download PDF Bill</button>
         <button type="button" class="btn btn-outline" id="admin-print-bill-btn">Print Bill</button>
         <button type="button" class="btn btn-outline" id="admin-close-bill-btn2">Close</button>
